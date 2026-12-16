@@ -86,6 +86,17 @@ const T = {
 
 const EXPERIENCE = [
   {
+    id: "ARC-2026", org: "Arcova", role: "Cybersecurity Consulting Intern", period: "JUN 2026 — PRESENT",
+    clearance: "AI TEAM", loc: "Holmdel, NJ",
+    log: [
+      "Drove an AI platform to production on Azure behind Entra ID SSO, with 300+ CI tests and 4 live LLM features",
+      "Closed a SOC 2 gap by moving Claude on Vertex AI to IAM-based keyless access, removing 100% of stored credentials",
+      "Compressed client research time by 95% by moving it onto a production agentic LangChain pipeline with web search",
+      "Built an MCP server giving AI assistants read-only access to the firm's AI memory service, secured with Entra ID delegated tokens and backed by 890+ automated tests",
+    ],
+    stack: ["Python", "FastAPI", "Next.js", "Azure", "Vertex AI", "LangChain", "MCP", "SOC 2"],
+  },
+  {
     id: "SHU-2026", org: "Seton Hall University", role: "Graduate Assistant", period: "AUG 2026 — MAY 2027",
     clearance: "TEACHING", loc: "South Orange, NJ",
     log: [
@@ -94,16 +105,6 @@ const EXPERIENCE = [
       "Managed grading, assessments, and exam proctoring while maintaining accurate academic records and course operations",
     ],
     stack: ["Statistics", "Quantitative Analysis", "Data Analysis", "Problem Solving", "Teaching", "Communication"],
-  },
-  {
-    id: "ARC-2026", org: "Arcova", role: "Cybersecurity Consulting Intern", period: "JUN 2026 — DEC 2026",
-    clearance: "AI TEAM", loc: "Holmdel, NJ",
-    log: [
-      "Drove an AI platform to production on Azure behind Entra ID SSO, with 300+ CI tests and 4 live LLM features",
-      "Closed a SOC 2 gap by moving Claude on Vertex AI to IAM-based keyless access, removing 100% of stored credentials",
-      "Compressed client research time by 95% by moving it onto a production agentic LangChain pipeline with web search",
-    ],
-    stack: ["Python", "FastAPI", "Next.js", "Azure", "Vertex AI", "LangChain", "SOC 2"],
   },
   {
     id: "SHU-2025", org: "Seton Hall University", role: "Cybersecurity Research & Systems Assistant", period: "DEC 2025 — MAY 2026",
