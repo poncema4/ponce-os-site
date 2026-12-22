@@ -22,7 +22,7 @@ const DEFAULTS = [
 export const KEEL_HELP = [
   "keel protocols — things i answer well:",
   "  about marco        who the captain is",
-  "  <project name>     pirateflow, cybersmart, docsgpt, marcode, tenante, gopirate",
+  "  <project name>     ember, pirateflow, cybersmart, docsgpt, marcode, tenante, gopirate",
   "  experience / work  the service log, summarized",
   "  research / papers  the two acm publications",
   "  hire / contact     how to reach the captain",
@@ -36,6 +36,15 @@ const RULES: Array<{ match: RegExp; reply: string[] }> = [
   { match: /^help$|what can you (do|answer)|how do(es)? (you|this|keel) work/, reply: KEEL_HELP },
 
   // --- specific projects BEFORE the generic project rule ---
+  {
+    match: /\bember\b/,
+    reply: [
+      "ember — the captain trained his own language models. four sizes, 0.8b to 9b,",
+      "built on qwen3.5 and taught security: they flag prompt injection aimed at ai agents",
+      "and review code for vulnerabilities, fully offline. each size beats its base model",
+      "by 11 to 29 points on 333 held-out tests. github.com/poncema4/ember",
+    ],
+  },
   {
     match: /pirate\s*flow/,
     reply: [
@@ -89,8 +98,8 @@ const RULES: Array<{ match: RegExp; reply: string[] }> = [
   {
     match: /project|case file|portfolio|built|builds|building|what.*made/,
     reply: [
-      "six case files on deck — scroll to [03] and hover them to declassify the numbers.",
-      "or ask me about one by name: pirateflow, cybersmart, docsgpt, marcode, tenante, gopirate.",
+      "seven case files on deck — scroll to [03] and hover them to declassify the numbers.",
+      "or ask me about one by name: ember, pirateflow, cybersmart, docsgpt, marcode, tenante, gopirate.",
       "my favorite is pirateflow. hackathon won, five buildings, production. a proper voyage.",
     ],
   },
