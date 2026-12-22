@@ -31,7 +31,9 @@ describe("keelReply: rules", () => {
     ["tenante", "multi-tenant"],
     ["gopirate", "last-man-standing"],
     ["go pirate", "last-man-standing"],
-    ["what projects has he built", "six case files"],
+    ["what projects has he built", "seven case files"],
+    ["tell me about ember", "language models"],
+    ["Ember", "language models"],
     ["tell me about his work experience", "short log"],
     ["arcova", "short log"],
     ["any research papers", "two acm publications"],
@@ -62,7 +64,13 @@ describe("keelReply: rules", () => {
     // "tell me about the pirateflow project" contains BOTH "pirateflow" and "project"
     const r = joined(keel.keelReply("tell me about the pirateflow project"));
     expect(r).toContain("hackathon winner");
-    expect(r).not.toContain("six case files");
+    expect(r).not.toContain("seven case files");
+  });
+
+  it("ember matches only the whole word (not remember, member or december)", () => {
+    for (const q of ["remember me", "a crew member", "december plans"]) {
+      expect(joined(keel.keelReply(q))).not.toContain("language models");
+    }
   });
 
   it("empty input gets a gentle nudge, not a crash", () => {

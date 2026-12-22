@@ -190,42 +190,49 @@ const EXPERIENCE = [
 
 const PROJECTS = [
   {
-    code: "CF-001", name: "PirateFlow", status: "HACKATHON WINNER", date: "MAR 2026",
+    code: "CF-001", name: "Ember", status: "OWN LLM - 4 SIZES", date: "DEC 2026",
+    brief: "Local AI security checker: four language models (0.8B to 9B) that flag prompt injection aimed at AI agents and review code for vulnerabilities, fully offline.",
+    redacted: ["Trained 4 security LLMs (0.8B to 9B) on Qwen3.5 with LoRA and pre-training on 9.9M CVE and MITRE tokens", "Benchmarked every model on 333 held-out tests, beating each Qwen base model by 11 to 29 points", "Shipped GGUF builds via GitHub Releases with SHA-256 checks, a TypeScript terminal agent, and 580+ automated tests"],
+    stack: ["Python", "PyTorch", "LoRA", "Ollama"],
+    link: "https://github.com/poncema4/ember",
+  },
+  {
+    code: "CF-002", name: "PirateFlow", status: "HACKATHON WINNER", date: "MAR 2026",
     brief: "Real-time campus space intelligence: AI room search, occupancy forecasting, anomaly detection, face-recognition access control.",
     redacted: ["Cut ghost bookings by 71% with AI anomaly detection", "Deployed to production across 5 buildings at 99.9% uptime", "Led a 5-person team; 7-day occupancy forecasting across 3 building types"],
     stack: ["React.js", "Python", "Supabase", "FastAPI"],
     link: "https://github.com/poncema4/PirateFlow",
   },
   {
-    code: "CF-002", name: "CyberSmart", status: "REVENUE $5,000", date: "AUG — DEC 2025",
+    code: "CF-003", name: "CyberSmart", status: "REVENUE $5,000", date: "AUG — DEC 2025",
     brief: "AI-powered cybersecurity education platform: MLP neural network drives personalized phishing and password-security training.",
     redacted: ["Boosted engagement 75% and retention 60% with adaptive learning modules", "Revamped assessment accuracy 30% via neural-net recommendations", "Generated $5,000 in revenue"],
     stack: ["Python", "PyTorch", "Scikit-learn", "Streamlit"],
     link: "https://github.com/poncema4/CyberSmart",
   },
   {
-    code: "CF-003", name: "DocsGPT", status: "OSS - 20K+ USERS", date: "OCT — NOV 2025",
+    code: "CF-004", name: "DocsGPT", status: "OSS - 20K+ USERS", date: "OCT — NOV 2025",
     brief: "Open-source private AI platform for agents and enterprise search. Contributor on prompt logic, RAG accuracy, and deployments.",
     redacted: ["Improved AI prompt logic and RAG accuracy by 20%", "Cut Docker setup errors 60% across environments", "Reduced rendering issues 35% across mobile and desktop"],
     stack: ["Python", "TypeScript", "LangChain", "Docker"],
     link: "https://github.com/arc53/DocsGPT",
   },
   {
-    code: "CF-004", name: "Marcode-AI", status: "SAAS", date: "JUL — AUG 2025",
+    code: "CF-005", name: "Marcode-AI", status: "SAAS", date: "JUL — AUG 2025",
     brief: "AI website builder: describe your vision in one prompt, receive a customizable production site in seconds.",
     redacted: ["Shrank build time 70% with 200+ daily generations", "Expanded AI accuracy 30% through NLP + prompt engineering", "99.9% uptime through 300% user growth"],
     stack: ["TypeScript", "Next.js", "OpenAI API", "Vercel"],
     link: "https://github.com/poncema4/Marcode-AI",
   },
   {
-    code: "CF-005", name: "GoPirate", status: "MULTIPLAYER", date: "APR — MAY 2025",
+    code: "CF-006", name: "GoPirate", status: "MULTIPLAYER", date: "APR — MAY 2025",
     brief: "Last-man-standing multiplayer battle game with an integrated AI chatbot handling in-game queries.",
     redacted: ["AI-powered responses with unknown-question logging", "Clean separation of GUI, networking, game logic, and chatbot modules"],
     stack: ["Python", "PyTorch", "SQLite"],
     link: "https://github.com/poncema4/GoPirate"
   },
   {
-    code: "CF-006", name: "TenantE", status: "MULTI-TENANT", date: "MAR — MAY 2025",
+    code: "CF-007", name: "TenantE", status: "MULTI-TENANT", date: "MAR — MAY 2025",
     brief: "Multi-tenant e-commerce marketplace built for scale: registration, listings, orders, secure checkout.",
     redacted: ["100+ vendors with isolated data and strong privacy guarantees", "Cut page load time 35% under heavy traffic", "Boosted mobile usability 40%"],
     stack: ["TypeScript", "Next.js", "MongoDB"],
