@@ -191,8 +191,8 @@ const EXPERIENCE = [
 const PROJECTS = [
   {
     code: "CF-001", name: "Ember", status: "OWN LLM - 4 SIZES", date: "DEC 2026",
-    brief: "Local AI security checker: four language models (0.8B to 9B) that flag prompt injection aimed at AI agents and review code for vulnerabilities, fully offline.",
-    redacted: ["Trained 4 security LLMs (0.8B to 9B) on Qwen3.5 with LoRA and pre-training on 9.9M CVE and MITRE tokens", "Benchmarked every model on 333 held-out tests, beating each Qwen base model by 11 to 29 points", "Shipped GGUF builds via GitHub Releases with SHA-256 checks, a TypeScript terminal agent, and 580+ automated tests"],
+    brief: "Offline AI security auditor: my own language models (0.8B to 9B) that catch prompt injection aimed at AI agents and review code for vulnerabilities, so client code never leaves the machine.",
+    redacted: ["Architected an offline AI security auditor that flags prompt injection in AI agent inputs and maps code flaws to CWE IDs", "Trained 4 Qwen3.5 models (0.8B to 9B) via LoRA and pre-training on 9.9M tokens of CVE, CWE and ATT&CK", "Benchmarked each model on 333 held-out tests, beating its base by 11 to 29 points while keeping client code on-device"],
     stack: ["Python", "PyTorch", "LoRA", "Ollama"],
     link: "https://github.com/poncema4/ember",
   },
