@@ -11,9 +11,19 @@ const API = "/api/leaderboard";
 export const getName = () => localStorage.getItem(NAME_KEY) || "";
 export const setName = (n: string) => localStorage.setItem(NAME_KEY, n.slice(0, 14));
 
-/** Sanitise like the server does, so local and remote agree on what a name is. */
+/**
+ * Sanitise exactly like the server (api/leaderboard.ts cleanName), so local and remote agree
+ * on what a name is: NFKC, then an ALLOW-list of letters, digits, space, _ . - ; runs of spaces
+ * collapse; 14 code points max. The only difference: an empty result becomes "anon" here,
+ * where the server would reject it.
+ */
 export function cleanName(s: string): string {
-  return s.replace(/[<>&"'`]/g, "").trim().slice(0, 14) || "anon";
+  const kept = String(s ?? "")
+    .normalize("NFKC")
+    .replace(/[^\p{L}\p{N} _.-]/gu, "")
+    .replace(/ {2,}/g, " ")
+    .trim();
+  return Array.from(kept).slice(0, 14).join("").trim() || "anon";
 }
 
 /** Merge + sort + top 10. Exported for unit tests — the ranking is easy to get wrong. */
