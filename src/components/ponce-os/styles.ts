@@ -55,6 +55,8 @@ html { scroll-behavior: smooth; }
 .pos-skip { position: absolute; left: 12px; top: -64px; z-index: 200; background: var(--amber); color: #1a1205;
   padding: 10px 16px; border-radius: 6px; font-weight: 700; text-decoration: none; transition: top .15s; }
 .pos-skip:focus { top: 10px; }
+.pos-root a.pos-skip { color: #1a1205; } /* beats ".pos-root a { color: inherit }", which left pale text on amber */
+.pos-section[tabindex="-1"]:focus { outline: none; } /* focused by in-page links; the section itself needs no ring */
 
 /* thin progress bar (decorative) */
 .pos-progress { position: fixed; top: 0; left: 0; height: 2px; z-index: 70; pointer-events: none;
@@ -299,6 +301,7 @@ body.pos-dragging, body.pos-dragging * { user-select: none !important; -webkit-u
 .pos-uplink-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); margin-right: 6px; animation: pos-pulse 1.6s ease-in-out infinite; }
 .pos-uplink-dot.off { background: var(--amber); box-shadow: 0 0 8px var(--amber); animation: none; }
 @keyframes pos-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .pos-uplink-dot, .pos-hint::after { animation: none; } }
 .pos-uplink-blink { animation: pos-blink 1s steps(1) infinite; }
 .pos-uplink-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
 .pos-uplink-repo { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; text-decoration: none; color: inherit; transition: border-color .2s; }

@@ -1189,7 +1189,12 @@ export function PonceOS() {
     // smooth glide, clean URL: no /#section residue. scroll-margin-top keeps the heading below the sticky bar.
     e.preventDefault();
     setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    // Move keyboard focus there too (skip link, nav), so Tab continues from the section, not from the top.
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
   };
 
   // Run a palette item. Deferred one tick so the dialog has unmounted (and the page can scroll again) first.

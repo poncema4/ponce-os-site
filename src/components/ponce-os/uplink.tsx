@@ -1,6 +1,6 @@
 // SATELLITE UPLINK — live GitHub telemetry rendered as a ground-station panel.
 import { useEffect, useState } from "react";
-import { fetchGitHub, timeAgo, eventVerb, type GhData } from "./github";
+import { fetchGitHub, timeAgo, eventVerb, safeRepoUrl, type GhData } from "./github";
 
 export function Uplink() {
   const [data, setData] = useState<GhData | null>(null);
@@ -41,16 +41,25 @@ export function Uplink() {
         <span className="dim">{data.user.public_repos} public repos · {data.user.followers} followers · {years}y on orbit</span>
       </div>
       <div className="pos-uplink-grid">
-        {data.repos.map((r) => (
-          <a key={r.name} href={r.html_url} target="_blank" rel="noopener noreferrer" className="pos-uplink-repo">
-            <div className="pos-uplink-repo-top">
-              <span className="name">{r.name}</span>
-              <span className="dim">{r.language || "—"}{r.stargazers_count > 0 ? ` · ${r.stargazers_count}*` : ""}</span>
-            </div>
-            <p>{r.description || "no transmission description"}</p>
-            <span className="dim">last signal {timeAgo(r.pushed_at)}</span>
-          </a>
-        ))}
+        {data.repos.map((r) => {
+          const body = (
+            <>
+              <div className="pos-uplink-repo-top">
+                <span className="name">{r.name}</span>
+                <span className="dim">{r.language || "—"}{r.stargazers_count > 0 ? ` · ${r.stargazers_count}*` : ""}</span>
+              </div>
+              <p>{r.description || "no transmission description"}</p>
+              <span className="dim">last signal {timeAgo(r.pushed_at)}</span>
+            </>
+          );
+          // only a real https://github.com/ URL becomes a link (never javascript:, data:, or another host)
+          const href = safeRepoUrl(r.html_url);
+          return href ? (
+            <a key={r.name} href={href} target="_blank" rel="noopener noreferrer" className="pos-uplink-repo">{body}</a>
+          ) : (
+            <div key={r.name} className="pos-uplink-repo">{body}</div>
+          );
+        })}
       </div>
       {data.events.length > 0 && (
         <div className="pos-uplink-feed">

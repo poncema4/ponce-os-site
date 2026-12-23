@@ -29,6 +29,11 @@ export function parseGh(u: unknown, r: unknown, e: unknown): GhData {
   };
 }
 
+/** A repo link is only rendered when it really points at github.com over https. */
+export function safeRepoUrl(u: unknown): string | null {
+  return typeof u === "string" && u.startsWith("https://github.com/") ? u : null;
+}
+
 export async function fetchGitHub(): Promise<GhData> {
   try {
     const cached = sessionStorage.getItem("ponceos-gh");

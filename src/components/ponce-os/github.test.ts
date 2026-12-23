@@ -1,5 +1,28 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { timeAgo, eventVerb, fetchGitHub, parseGh } from "./github";
+import { timeAgo, eventVerb, fetchGitHub, parseGh, safeRepoUrl } from "./github";
+
+describe("safeRepoUrl", () => {
+  it("keeps a real https://github.com/ link", () => {
+    expect(safeRepoUrl("https://github.com/poncema4/ponce-os-site")).toBe("https://github.com/poncema4/ponce-os-site");
+  });
+
+  it("drops anything else, so it is never rendered as a link", () => {
+    for (const bad of [
+      "javascript:alert(1)",
+      "data:text/html,<script>alert(1)</script>",
+      "http://github.com/poncema4/x",
+      "https://github.com.evil.example/x",
+      "https://evil.example/https://github.com/",
+      " https://github.com/x",
+      "https://github.com",
+      null,
+      undefined,
+      42,
+    ]) {
+      expect(safeRepoUrl(bad)).toBeNull();
+    }
+  });
+});
 
 // The uplink panel is the one part of the site that depends on a third party. The two things that
 // matter: the wording never lies about time, and a rate-limited API degrades instead of throwing

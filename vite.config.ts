@@ -7,7 +7,7 @@ import { componentTagger } from "lovable-tagger";
 export default defineConfig(({ mode }) => ({
   base: '/',
   server: {
-    host: "::",
+    // no `host`: Vite's default binds localhost only, so the dev server is not exposed on the LAN
     port: 8080,
   },
   plugins: [

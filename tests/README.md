@@ -142,8 +142,9 @@ Stated plainly so nobody reads more into a green run than is there:
    `npx playwright install webkit`, then switch to `devices["iPhone 13"]` in
    `playwright.config.ts`.
 3. **That scores are trustworthy.** The leaderboard is public and unauthenticated, so it is
-   spoofable. Mitigated (max score 5000, 10 submissions/IP/60s, sanitised names) — not
-   prevented. It is a portfolio toy, not a tournament.
+   spoofable. Mitigated (max score 5000, 10 submissions/IP/60s, allow-listed names, JSON-only
+   same-origin POSTs, 512-byte bodies, board trimmed to the top 100) — not prevented. It is a
+   portfolio toy, not a tournament. See `SECURITY.md` for the accepted risk.
 
 ## Artifacts
 
